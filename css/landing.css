@@ -227,85 +227,50 @@ section[id] {
   }
 }
 
-/* =========================================================
-   Bubbles (created by js/landing.js)
-   .bubble       -> rises (translateY)
-   .bubble::before -> sways sideways + gently "breathes"
-   Only transform/opacity are animated, so it stays smooth.
-   ========================================================= */
-.bubbles {
+/* Teaching tools around the instructor workspace */
+.teaching-tools {
   position: absolute;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   pointer-events: none;
 }
-.bubble {
-  --s: 60px;
-  --x: 50%;
-  --d: 22s;
-  --delay: 0s;
-  --o: 0.5;
-  --drift: 24px;
-  --sway: 6s;
+.teaching-tool {
   position: absolute;
-  bottom: calc(var(--s) * -1 - 20px);
-  left: var(--x);
-  width: var(--s);
-  height: var(--s);
-  opacity: 0;
-  will-change: transform, opacity;
-  animation: rise var(--d) linear var(--delay) infinite;
+  display: grid;
+  place-items: center;
+  width: clamp(56px, 6vw, 88px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(197, 235, 216, 0.18);
+  border-radius: 22px;
+  background: rgba(197, 235, 216, 0.045);
+  color: rgba(197, 235, 216, 0.52);
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  transform: rotate(var(--tilt));
+  animation: teaching-drift 9s ease-in-out var(--delay, 0s) infinite;
 }
-.bubble::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 30% 28%,
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0.12) 30%,
-    rgba(15, 157, 107, 0.2) 62%,
-    rgba(15, 157, 107, 0.05) 100%
-  );
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: inset 0 0 14px rgba(255, 255, 255, 0.12);
-  animation: sway var(--sway) ease-in-out infinite alternate;
-  animation-delay: calc(var(--delay) * 0.5);
+.tool-book { left: 7%; top: 24%; --tilt: -12deg; --delay: -2s; }
+.tool-students { right: 7%; top: 24%; --tilt: 10deg; --delay: -5s; }
+.tool-assessment { left: 4%; top: 52%; --tilt: 8deg; --delay: -4s; }
+.tool-grades { right: 4%; top: 52%; --tilt: -8deg; --delay: -1s; }
+.tool-pencil { left: 15%; bottom: 12%; --tilt: -10deg; --delay: -6s; }
+.tool-graduation { right: 15%; bottom: 12%; --tilt: 12deg; --delay: -3s; }
+@keyframes teaching-drift {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-9px) rotate(calc(var(--tilt) + 3deg)); }
 }
-.bubble.is-blue::before {
-  background: radial-gradient(
-    circle at 30% 28%,
-    rgba(255, 255, 255, 0.55),
-    rgba(255, 255, 255, 0.1) 30%,
-    rgba(46, 166, 222, 0.22) 62%,
-    rgba(46, 166, 222, 0.05) 100%
-  );
+@media (max-width: 1199.98px) {
+  .teaching-tool { width: 56px; font-size: 1.6rem; color: rgba(197, 235, 216, 0.3); }
+  .tool-book { left: 4%; top: 17%; }
+  .tool-students { right: 4%; top: 17%; }
+  .tool-assessment, .tool-grades { display: none; }
+  .tool-pencil { left: 5%; bottom: 9%; }
+  .tool-graduation { right: 5%; bottom: 9%; }
 }
-@keyframes rise {
-  0% {
-    transform: translate3d(0, 0, 0);
-    opacity: 0;
-  }
-  10% {
-    opacity: var(--o);
-  }
-  85% {
-    opacity: var(--o);
-  }
-  100% {
-    transform: translate3d(0, -135vh, 0);
-    opacity: 0;
-  }
-}
-@keyframes sway {
-  from {
-    transform: translateX(calc(var(--drift) * -1)) scale(0.94);
-  }
-  to {
-    transform: translateX(var(--drift)) scale(1.06);
-  }
+@media (max-width: 575.98px) {
+  .teaching-tool { width: 44px; border-radius: 14px; font-size: 1.3rem; }
+  .tool-book, .tool-students { top: 15%; }
+  .tool-pencil, .tool-graduation { bottom: 5%; }
 }
 
 /* =========================================================
@@ -625,21 +590,16 @@ section[id] {
 }
 
 /* =========================================================
-   Reduced motion: no animation, bubbles become static decoration
+   Reduced motion: keep teaching tools static
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .bubble,
-  .bubble::before,
+  .teaching-tool,
   .hero-logo .mark,
   .scroll-hint {
     animation: none;
-  }
-  .bubble {
-    bottom: auto;
-    opacity: 0.4;
   }
   .js .reveal {
     opacity: 1;

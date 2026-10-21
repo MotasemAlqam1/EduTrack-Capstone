@@ -2,53 +2,13 @@
 
 // =========================================================
 // EduTrack landing page
-// 1. Floating bubbles   2. Header on scroll   3. Active nav link
+// 1. Teaching decoration (CSS)   2. Header on scroll   3. Active nav link
 // 4. Mobile menu        5. Reveal on scroll   6. Contact form   7. Year
 // =========================================================
 
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)"
 ).matches;
-
-const rand = (min, max) => Math.random() * (max - min) + min;
-
-// -------- [ 1. BUBBLES ] --------
-// Each bubble gets random size / position / speed through CSS variables.
-// The CSS does the actual animation (rise + sway), using only transforms.
-const createBubbles = () => {
-  const container = document.querySelector(".bubbles");
-  if (!container) return;
-
-  const count = window.innerWidth < 600 ? 14 : 26; // fewer on phones
-  const fragment = document.createDocumentFragment();
-
-  for (let i = 0; i < count; i++) {
-    const bubble = document.createElement("span");
-    bubble.className = "bubble" + (Math.random() < 0.3 ? " is-blue" : "");
-
-    const size = rand(18, 120);
-    const duration = rand(16, 32); // seconds to rise
-    const style = bubble.style;
-
-    style.setProperty("--s", `${size.toFixed(0)}px`);
-    style.setProperty("--x", `${rand(0, 96).toFixed(1)}%`);
-    style.setProperty("--d", `${duration.toFixed(1)}s`);
-    // Negative delay = bubbles are already mid-flight when the page loads
-    style.setProperty("--delay", `${(-rand(0, duration)).toFixed(1)}s`);
-    style.setProperty("--o", rand(0.3, 0.75).toFixed(2));
-    style.setProperty("--drift", `${rand(12, 42).toFixed(0)}px`);
-    style.setProperty("--sway", `${rand(4, 9).toFixed(1)}s`);
-
-    // Reduced motion: scatter them as a static decoration instead
-    if (prefersReducedMotion) {
-      style.top = `${rand(4, 88).toFixed(0)}%`;
-    }
-
-    fragment.appendChild(bubble);
-  }
-
-  container.appendChild(fragment);
-};
 
 // -------- [ 2. HEADER BACKGROUND ON SCROLL ] --------
 const header = document.getElementById("siteHeader");
@@ -173,7 +133,6 @@ const setYear = () => {
 };
 
 // -------- [ INIT ] --------
-createBubbles();
 updateHeader();
 window.addEventListener("scroll", updateHeader, { passive: true });
 initScrollSpy();

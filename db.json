@@ -136,7 +136,7 @@
   "instructors": [
     {
       "id": "8-W8CwWXXFE",
-      "name": "Asmaa Aljazzar",
+      "name": "nour alsaht",
       "email": "aljazzarasmaa3@gmail.com",
       "password": "Asmaa123456.",
       "department": "Development",
@@ -165,6 +165,22 @@
       "password": "Test123456#",
       "department": "testInstructor@gmail.com",
       "phone": "0791234567"
+    },
+    {
+      "id": "C0FnpDQlqtI",
+      "name": "nour alsaht",
+      "email": "testInstructorr@gmail.com",
+      "password": "Test@123456",
+      "department": "Computer Science",
+      "phone": "0798767252"
+    },
+    {
+      "id": "vfgw3YEGYk8",
+      "name": "nour alsaht",
+      "email": "nour@gmail.com",
+      "password": "Nour@12345",
+      "department": "Computer Science",
+      "phone": "0798767252"
     }
   ],
   "courses": [
@@ -237,6 +253,13 @@
       "category": "Development",
       "instructorId": "v06MRRtXXLh",
       "id": "YIZefK0GxQc"
+    },
+    {
+      "name": "cyper",
+      "description": "jheof",
+      "category": "gvvvvvguk",
+      "instructorId": "C0FnpDQlqtI",
+      "id": "Nuw-aRuVP5c"
     }
   ],
   "assessments": [
@@ -454,6 +477,35 @@
       ],
       "instructorId": "v06MRRtXXLh",
       "id": "KlcRk4VfAD4"
+    },
+    {
+      "title": "sdvfv",
+      "type": "Assignment",
+      "course": "cyper",
+      "dueDate": "2026-10-12",
+      "isDeleted": false,
+      "courseId": "Nuw-aRuVP5c",
+      "studentIds": [
+        "e50s3umXLSA",
+        "_FgFMlvKTtk"
+      ],
+      "instructorId": "C0FnpDQlqtI",
+      "id": "Ogk09aEPQJM"
+    },
+    {
+      "title": "kvnidfv",
+      "type": "Assignment",
+      "course": "Data Visualization",
+      "dueDate": "2026-10-22",
+      "isDeleted": false,
+      "courseId": "svx98I2FrJo",
+      "studentIds": [
+        "HNgXRdBCzbm",
+        "FH7Qt94lceM",
+        "EFjfStu8MPU"
+      ],
+      "instructorId": "v06MRRtXXLh",
+      "id": "-UPPnILkrCw"
     }
   ],
   "students": [
@@ -2047,6 +2099,36 @@
         }
       ],
       "id": "UQYXygLohcM"
+    },
+    {
+      "name": "nour alsaht",
+      "email": "nouralsuht@gmail.com",
+      "phone": "",
+      "instructorId": "C0FnpDQlqtI",
+      "isDeleted": false,
+      "status": "active",
+      "courses": [
+        {
+          "name": "cyper",
+          "grade": 77
+        }
+      ],
+      "id": "e50s3umXLSA"
+    },
+    {
+      "name": "nour alsaht",
+      "email": "nouralsuht@gmail.com",
+      "phone": "0795171539",
+      "instructorId": "C0FnpDQlqtI",
+      "isDeleted": false,
+      "status": "active",
+      "courses": [
+        {
+          "name": "cyper",
+          "grade": 84
+        }
+      ],
+      "id": "_FgFMlvKTtk"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
